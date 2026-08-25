@@ -4,4 +4,4 @@ uv venv   # creates a python virtual environment in the project
 source .venv/bin/activate # activate the virtual environment
 uv add langchain langchain-core langgraph langchain-openai langchain-anthropic python-dotenv # add project dependencies
 uv run main.py # run main.py
-uv run python -m openai_app.hello # to add repo root to sys.path and fix local import issues
+uv run python -m app.openai # to add repo root to sys.path and fix local import issues
