@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=".env", 
         env_file_encoding="utf-8",
-        extra="ignore"                # Ignores extra fields in the .env file
+        extra="ignore"
     )
 
 # Instantiate the settings to load the data
