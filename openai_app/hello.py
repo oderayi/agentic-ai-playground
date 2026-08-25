@@ -12,27 +12,25 @@ def main():
     try:
       initClient()
       if client is None:
-         raise Exception("Client failed to initialize")
+         raise Exception("failed to initialize client")
       response = None
       prompt = "Hello, what is your name and what can you do?"
       if settings.use_openrouter:
-         print("Using OpenRouter client")
          response = client.chat.completions.create(
             model=settings.model,
             messages=[
                {"role": "user", "content": prompt}
             ]
          )
-         print(response.choices[0].message)
+         print(f"\n{response.choices[0].message.content}\n")
       else:
-         print("Using OpenAI client")
          response = client.responses.create(
             model=settings.model,
             input=prompt
          )
-         print(response.output_text)
+         print(f"\n{response.output_text}\n")
     except Exception as e:
-        print(f"An error occurred: {e}")
+        print(f"error occurred: {e}")
 
 def initClient():
     global client
@@ -44,14 +42,7 @@ def initClient():
          print("Using OpenAI")
          client = OpenAI(api_key=settings.openai_api_key.get_secret_value())
       else:
-         raise ValueError("Invalid config")
-         
-
-def getClient():
-    global client
-    if client == None:
-      initClient()
-    return client
+         raise ValueError("invalid config")
 
 if __name__ == "__main__":
     main()
