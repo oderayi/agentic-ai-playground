@@ -10,3 +10,8 @@ dependencies = [
     "pydantic-settings>=2.15.0",
     "python-dotenv>=1.2.3",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.4",
+]
